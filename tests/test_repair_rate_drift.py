@@ -15,6 +15,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from golden import assert_golden
 from telomere_lab.schemas import (
     EVOLVABLE_PARAMETERS,
     PARAMETER_BOUNDS,
@@ -65,9 +66,9 @@ def test_unset_repair_rate_mutation_is_bit_identical_to_golden():
     for seed in (1, 2):
         res = simulate(golden_config(seed))
         assert res.valid
-        np.testing.assert_array_equal(res.mean_length, golden[f"mean_length_seed{seed}"])
-        np.testing.assert_array_equal(res.senescent_fraction, golden[f"senescent_fraction_seed{seed}"])
-        np.testing.assert_array_equal(res.final_lengths, golden[f"final_lengths_seed{seed}"])
+        assert_golden(res.mean_length, golden[f"mean_length_seed{seed}"])
+        assert_golden(res.senescent_fraction, golden[f"senescent_fraction_seed{seed}"])
+        assert_golden(res.final_lengths, golden[f"final_lengths_seed{seed}"])
         assert res.terminal_metrics["final_repair_rate_mean"] == pytest.approx(0.25)
         assert res.terminal_metrics["final_repair_rate_std"] == 0.0
 

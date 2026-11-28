@@ -9,6 +9,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from golden import assert_golden
 from telomere_lab.schemas import EVOLVABLE_PARAMETERS, PARAMETER_BOUNDS, ConfigError, ModelConfig
 from telomere_lab.simulator.model import simulate
 from telomere_lab.simulator.population import divide, stochastic_arrest, update_senescence
@@ -61,9 +62,9 @@ def test_golden_unchanged_with_all_new_fields_explicitly_zero():
     zeros = {n: 0.0 for n in NEW_FIELDS}
     for seed in (1, 2):
         res = simulate(golden_config(seed, **zeros))
-        np.testing.assert_array_equal(res.mean_length, golden[f"mean_length_seed{seed}"])
-        np.testing.assert_array_equal(res.senescent_fraction, golden[f"senescent_fraction_seed{seed}"])
-        np.testing.assert_array_equal(res.final_lengths, golden[f"final_lengths_seed{seed}"])
+        assert_golden(res.mean_length, golden[f"mean_length_seed{seed}"])
+        assert_golden(res.senescent_fraction, golden[f"senescent_fraction_seed{seed}"])
+        assert_golden(res.final_lengths, golden[f"final_lengths_seed{seed}"])
 
 
 # ------------------------------------------------------- population doublings

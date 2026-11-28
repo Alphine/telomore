@@ -70,7 +70,8 @@ For each cycle `t → t+1`:
 6. **Recording.** Summary statistics (§4) are stored for the cycle.
 
 All random draws come from one `numpy.random.Generator` seeded with
-`seed`; the same `(config, seed)` gives bit-identical output.
+`seed`; the same `(config, seed)` gives bit-identical output on the same platform. Across operating systems the last
+binary digit of a floating-point result may differ (seen between Windows and Linux with the same numpy and scipy).
 
 ### 2.1 Time-varying intervention protocols (schedules)
 

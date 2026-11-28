@@ -45,8 +45,9 @@ The ledger records what is needed to repeat it.
    `tests/fixtures/evolution_golden_v0.1.0.json` are output of the model
    frozen at v0.1.0. Tests (e.g. `tests/test_genome_stability.py`,
    `tests/test_schedule.py`) require new code to reproduce them bit for bit
-   when new features are switched off. If your checkout fails these tests, it
-   is not the model that was published.
+   when new features are switched off: bit for bit on Windows, where they were generated, and within a relative
+   tolerance of 1e-12 elsewhere (`tests/golden.py`). If your checkout fails these tests, it is not the model that was
+   published.
 5. **Experiments.** Every number in
    [`EXPERIMENT_PROTOCOL.md`](EXPERIMENT_PROTOCOL.md) comes from a recorded
    run; the experiment sections give the run id and/or the command to repeat it.

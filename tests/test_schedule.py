@@ -12,6 +12,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from golden import assert_golden
 from telomere_lab.analysis.sensitivity import run_sensitivity_analysis
 from telomere_lab.config import load_evolution_config, load_model_config
 from telomere_lab.evolution.engine import EvolutionEngine
@@ -138,9 +139,9 @@ def test_unscheduled_output_is_bit_identical_to_pre_schedule_golden():
     for seed in (1, 2):
         res = simulate(golden_config(seed))
         assert res.valid
-        np.testing.assert_array_equal(res.mean_length, golden[f"mean_length_seed{seed}"])
-        np.testing.assert_array_equal(res.senescent_fraction, golden[f"senescent_fraction_seed{seed}"])
-        np.testing.assert_array_equal(res.final_lengths, golden[f"final_lengths_seed{seed}"])
+        assert_golden(res.mean_length, golden[f"mean_length_seed{seed}"])
+        assert_golden(res.senescent_fraction, golden[f"senescent_fraction_seed{seed}"])
+        assert_golden(res.final_lengths, golden[f"final_lengths_seed{seed}"])
         assert res.applied_schedule == {}
 
 

@@ -237,7 +237,7 @@ try {
             $win = is_array($c) ? ($c['window'] ?? null) : null;
             if (!is_array($win) || !is_numeric($win['start'] ?? null) || !is_numeric($win['end'] ?? null)) fail(502, 'unexpected image metadata');
             $wins[] = [(int) $win['start'], (int) $win['end']];
-            $lab = is_string($c['label'] ?? null) ? trim((string) preg_replace('/[ -]/', '', $c['label'])) : '';
+            $lab = is_string($c['label'] ?? null) ? trim((string) preg_replace('/[\x00-\x1f\x7f]/', '', $c['label'])) : '';
             // at most 80 characters, valid UTF-8 only (no mbstring needed)
             $labels[] = ($lab !== '' && preg_match('/^.{1,80}/us', $lab, $m)) ? $m[0] : 'Channel ' . ($i + 1);
         }

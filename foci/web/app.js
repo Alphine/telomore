@@ -2,11 +2,11 @@
 // scripts/build_foci_dataset.py). Optional, degrade gracefully when missing: data/sirna.json,
 // data/symbols.json, data/annotations.json, data/downloads/manifest.json.
 // Well images come through api/well.php (a caching proxy to IDR on this host); the live nucleus
-// outline comes from the Telomere Lab backend on Railway. Pure logic lives in lib.js (unit-tested).
+// outline comes from the Telomere Lab backend (same site, /api). Pure logic lives in lib.js (unit-tested).
 (function () {
   "use strict";
   var L = window.FociLib;
-  var RAILWAY = "https://telomore-production.up.railway.app/api/foci";
+  var API = "/api/foci";
   var NS = "http://www.w3.org/2000/svg";
   var S = null, GENES = null, BYNAME = Object.create(null), C = {};
   var resolver = null, symbols = null, annotations = undefined, manifest = null, sirnaData = undefined, sirnaPromise = null;
@@ -505,7 +505,7 @@
     viewer.load(0, well, gene || "");
     showWellMeta();
     var btn = $("wellOutline");
-    btn.disabled = false; btn.textContent = "Outline nuclei (live, Railway)";
+    btn.disabled = false; btn.textContent = "Outline nuclei (live)";
     $("cmpGene").value = ""; fillCmpWells(null);
     if (typeof dlg.showModal === "function") { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute("open", "");
   }
@@ -517,7 +517,7 @@
     if (!well || !viewer) return;
     btn.disabled = true; btn.textContent = "Analysing…";
     viewer.status(0, "Running the classical counter on the server (a few seconds)…");
-    fetch(RAILWAY + "/overlay?well=" + encodeURIComponent(L.overlayKey(well, pairing))).then(function (r) {
+    fetch(API + "/overlay?well=" + encodeURIComponent(L.overlayKey(well, pairing))).then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
     }).then(function (d) {
@@ -661,7 +661,7 @@
       viewer.remove(1); $("cmpOff").hidden = true; $("dlgBody").classList.remove("cmp-on");
       viewer.load(0, cur, curGene || "");
       showWellMeta();
-      $("wellOutline").disabled = false; $("wellOutline").textContent = "Outline nuclei (live, Railway)";
+      $("wellOutline").disabled = false; $("wellOutline").textContent = "Outline nuclei (live)";
     }
   }
   function syncPairingControls() {

@@ -1,1 +1,4 @@
 foci/web/data/downloads/* -text
+
+# VPS deploy files run on Linux: keep LF on every checkout
+deploy/vps/* text eol=lf

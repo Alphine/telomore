@@ -4,7 +4,7 @@
 (function (root) {
   "use strict";
 
-  var RAILWAY = "https://telomore-production.up.railway.app/api/foci";
+  var API = "/api/foci";
   var MAX_TOTAL_BYTES = 25 * 1024 * 1024;   // mirrors the server default; the server is the authority
   var EXT_OK = /\.(png|tif|tiff|jpg|jpeg)$/i;
   var TABLE_PREVIEW_ROWS = 200;
@@ -174,7 +174,7 @@
       var m = /[?&]api=(https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d{1,5})?\/api\/foci)(?:&|$)/.exec(location.search);
       if (m) return m[1];
     }
-    return RAILWAY;
+    return API;
   }
 
   function $(id) { return document.getElementById(id); }

@@ -1,0 +1,28 @@
+[Unit]
+Description=Telomere Evolution Lab API (studylab.id/api)
+After=network.target
+
+[Service]
+User=studylab
+Group=studylab
+WorkingDirectory=/opt/telomore
+EnvironmentFile=/etc/telomore.env
+Environment=PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+# one process: jobs and rate limits are in memory
+ExecStart=/opt/telomore/.venv/bin/uvicorn backend.main:app --host 127.0.0.1 --port 8010
+Restart=on-failure
+RestartSec=5
+
+# the VPS also serves other sites: keep this app inside its own budget
+MemoryMax=900M
+CPUQuota=150%
+Nice=5
+
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/opt/telomore/data /opt/telomore/experiments
+
+[Install]
+WantedBy=multi-user.target

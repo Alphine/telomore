@@ -16,9 +16,20 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt "pytest>=8.0"
       - run: pip install --no-deps -e .
       - run: python -m pytest
+
+  foci:
+    name: Foci Lab (node --test)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      # no packages: Node's built-in test runner only
+      - run: node --test foci/tests/*.test.mjs
 
   frontend:
     name: Frontend (typecheck, lint, test, build)

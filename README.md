@@ -157,7 +157,7 @@ tracks which run IDs belong to which user.
 | Visitor | What they get |
 |---|---|
 | anonymous / free account | every feature page with a scenario picker and **cached results** (static JSON in `frontend/public/demo-cache/`, labelled "Precomputed example - not live compute"); no run button |
-| Pro (granted by an admin) | the normal live pages calling the API on Railway, plus a Live/Demo switch |
+| Pro (granted by an admin) | the normal live pages calling the API, plus a Live/Demo switch |
 | admin | Pro, plus the dashboard at `/admin`: users, plans, access requests, usage statistics and log (CSV export), audit log |
 
 Free users request Pro from `/account`; an admin approves or rejects. Usage
@@ -186,11 +186,14 @@ reachable in demo mode; live runs need Pro.
 ## Where it runs
 
 * **https://studylab.id/** — landing page (`deploy/landing/`) for both labs.
-* **https://studylab.id/telomore/** — the React app as a static build on Hostinger (`VITE_BASE=/telomore/`);
-  every API call goes to the Railway backend (`VITE_API_BASE`, CORS-allowed). Old root links such as
-  `/simulate` redirect here. Deploy everything with `deploy_studylab.bat`.
-* **https://telomore-production.up.railway.app/** — the same app served by FastAPI itself (the
-  backend's own origin; Python compute always runs here).
+* **https://studylab.id/telomore/** — the React app as a static build (`VITE_BASE=/telomore/`). Old root links
+  such as `/simulate` redirect here.
+* **https://studylab.id/api/** — the FastAPI backend on the same host (`VITE_API_BASE=/api`).
+
+The hosted instance is one Linux server (nginx, PHP-FPM for the Foci Lab image proxy, a systemd service for the
+backend). Deploy with `bash deploy/vps/deploy_vps.sh`; the configuration is in [`deploy/vps/`](deploy/vps/).
+It replaced an earlier Hostinger + Railway setup (`deploy_studylab.bat`, `railway.json`), which some documents under
+`docs/` still describe.
 
 ## Foci Lab (companion site with real microscopy)
 
@@ -394,6 +397,10 @@ Full statement: [`docs/SCIENTIFIC_SCOPE.md`](docs/SCIENTIFIC_SCOPE.md).
 
 [`docs/SDD.md`](docs/SDD.md) is the software design document this
 implementation follows (build order SDD §44).
+
+## Contributing
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`SECURITY.md`](SECURITY.md).
 
 ## License
 
